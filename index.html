@@ -242,6 +242,33 @@
   .fc-tip b{ font-size:0.95rem; display:block; }
   .fc-tip.on{ opacity:1; }
   @media (max-width:480px){ .fc-card{ padding:12px 8px 8px; } }
+
+  /* ---- tabs & home page ---- */
+  [hidden]{ display:none !important; }
+  #tabnav{ position:sticky; top:var(--tb,46px); z-index:90; background:#eeede8; border-bottom:2px solid var(--ink); }
+  .tabbar{ display:flex; gap:4px; overflow-x:auto; max-width:920px; margin:0 auto; padding:8px 12px 0; -webkit-overflow-scrolling:touch; }
+  .tabbar button{ flex:0 0 auto; font-family:Helvetica,Arial,sans-serif; font-size:0.9rem; font-weight:bold; padding:9px 14px; min-height:40px; cursor:pointer; color:var(--ink); background:#e2e1da; border:1px solid var(--line); border-bottom:none; border-radius:7px 7px 0 0; border-top:4px solid var(--tc,#888); white-space:nowrap; }
+  .tabbar button[aria-selected="true"]{ background:var(--bg); color:var(--tc,var(--ink)); position:relative; top:2px; padding-bottom:11px; }
+  .tabbar button:hover{ background:#f0ece3; }
+  main > section{ scroll-margin-top:calc(var(--tb,46px) + 58px); }
+  main > section[data-tab="home"]{ --sec:#3a3a36; }
+  main > section[data-tab="prices"]{ --sec:#8a2c1f; }
+  main > section[data-tab="housing"]{ --sec:#1d5a8a; }
+  main > section[data-tab="jobs"]{ --sec:#6b3fa0; }
+  main > section[data-tab="health"]{ --sec:#1f6b4a; }
+  main > section[data-tab="forecasts"]{ --sec:#8f5400; }
+  main > section[data-tab="civic"]{ --sec:#a3306b; }
+  main > section[data-tab="sources"]{ --sec:#3d5a1f; }
+  #tab-home{--tc:#3a3a36} #tab-prices{--tc:#8a2c1f} #tab-housing{--tc:#1d5a8a} #tab-jobs{--tc:#6b3fa0} #tab-health{--tc:#1f6b4a} #tab-forecasts{--tc:#8f5400} #tab-civic{--tc:#a3306b} #tab-sources{--tc:#3d5a1f}
+  .tile-grid,.topic-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:10px; margin:10px 0 18px; }
+  .tile,.topic-card{ display:flex; flex-direction:column; gap:5px; background:var(--card); border:1px solid var(--line); border-left:5px solid var(--tc,#888); border-radius:6px; padding:11px 13px; text-decoration:none; color:var(--ink); font-family:Helvetica,Arial,sans-serif; font-size:0.88rem; line-height:1.4; }
+  .tile:hover,.topic-card:hover{ background:#f0ece3; }
+  .tile strong,.topic-card strong{ font-size:1rem; color:var(--ink); }
+  .tile-meta{ display:flex; justify-content:space-between; gap:8px; font-size:0.76rem; color:var(--sub); text-transform:uppercase; letter-spacing:0.03em; }
+  .tile-date{ font-weight:bold; }
+  .tile-txt,.topic-card span{ color:var(--sub); }
+  .tile[data-t="prices"],.topic-card[data-t="prices"]{--tc:#8a2c1f} .tile[data-t="housing"],.topic-card[data-t="housing"]{--tc:#1d5a8a} .tile[data-t="jobs"],.topic-card[data-t="jobs"]{--tc:#6b3fa0} .tile[data-t="health"],.topic-card[data-t="health"]{--tc:#1f6b4a} .tile[data-t="forecasts"],.topic-card[data-t="forecasts"]{--tc:#8f5400} .tile[data-t="civic"],.topic-card[data-t="civic"]{--tc:#a3306b} .tile[data-t="sources"],.topic-card[data-t="sources"]{--tc:#3d5a1f}
+  @media (max-width:600px){ .tile-grid,.topic-grid{ grid-template-columns:1fr; } .tabbar button{ font-size:0.85rem; padding:8px 11px; } }
 </style>
 </head>
 <body>
@@ -250,7 +277,8 @@
 
 <div id="a11y-toolbar" role="region" aria-label="Read-aloud accessibility controls">
   <span class="a11y-label">🔊 Listen:</span>
-  <button id="a11y-play" type="button" aria-label="Read entire dashboard aloud">▶ Read entire page</button>
+  <button id="a11y-play" type="button" aria-label="Read all tabs aloud">▶ Read entire page (all tabs)</button>
+  <button id="a11y-play-tab" type="button" aria-label="Read the current tab aloud">▶ Read this tab</button>
   <button id="a11y-pause" type="button" aria-label="Pause reading" disabled>⏸ Pause</button>
   <button id="a11y-stop" type="button" aria-label="Stop reading" disabled>⏹ Stop</button>
   <label for="a11y-rate" class="a11y-label" style="margin-left:4px;">Speed</label>
@@ -266,19 +294,33 @@
 <header>
   <h1>U.S. Inflation Dashboard</h1>
   <p>Figures below trace directly to federal statistical agencies — click through to verify each number at its origin.</p>
-  <div class="asof">Latest data pulled: November 22, 2026 (morning ET) · S&amp;P 500 fell 8.6% last week and closed in a correction; Nasdaq negative for 2026 · 30-year mortgage rate 7.28% (Nov 19), up from 7.11% · 10-year yield about 4.92% · Fed minutes: almost all officials expect more hikes · Brent $92.57 (Nov 20) · AAA gas about $3.75 (Nov 18) · forecast batch 2: eight of nine resolved</div>
+  <div class="asof">Latest data pulled: November 28, 2026 · Stocks closed the Thanksgiving week sharply higher (S&amp;P 500 7,297.49, +5.6% on the week) · Brent $95.44 on Nov 27, first weekly gain of November · October PCE inflation 3.8%, core 3.3% · Q3 GDP revised up to 4.3% · 30-year mortgage rate 7.21% (Nov 25) · Conference Board confidence 103.3 · Fed December hike still priced as very likely</div>
 </header>
+
+<nav id="tabnav" aria-label="Dashboard sections"><div class="tabbar" role="tablist"><button type="button" role="tab" id="tab-home" data-tab="home" aria-controls="main-content" aria-selected="true">Home</button><button type="button" role="tab" id="tab-prices" data-tab="prices" aria-controls="main-content" aria-selected="false">Prices</button><button type="button" role="tab" id="tab-housing" data-tab="housing" aria-controls="main-content" aria-selected="false">Housing &amp; energy</button><button type="button" role="tab" id="tab-jobs" data-tab="jobs" aria-controls="main-content" aria-selected="false">Jobs &amp; the Fed</button><button type="button" role="tab" id="tab-health" data-tab="health" aria-controls="main-content" aria-selected="false">Health &amp; benefits</button><button type="button" role="tab" id="tab-forecasts" data-tab="forecasts" aria-controls="main-content" aria-selected="false">Forecasts</button><button type="button" role="tab" id="tab-civic" data-tab="civic" aria-controls="main-content" aria-selected="false">Elections &amp; action</button><button type="button" role="tab" id="tab-sources" data-tab="sources" aria-controls="main-content" aria-selected="false">Sources</button></div></nav>
 
 <main id="main-content">
 
-<section>
+<section data-tab="home" id="sec-home">
+  <h2>About this dashboard</h2>
+  <p>This page tracks how inflation and the wider economy are affecting household costs: prices, housing, energy, jobs, health coverage and public benefits. It is nonpartisan. Each figure links to where it came from, mostly federal agencies (BLS, BEA, the Federal Reserve, Census, EIA, CBO and similar). Market and news figures are labeled as secondary. Forecasts are scored publicly, including the misses.</p>
+  <p class="subnote">Data last pulled November 28, 2026. The OPEC+ meeting (November 29) and anything after this morning are not included. Use the tabs above to browse by topic, or start with the latest updates below.</p>
+  <h3>Recently updated</h3>
+  <div class="tile-grid"><a class="tile" href="#sec-energy" data-t="housing"><span class="tile-meta"><span class="tile-date">Nov 28</span><span class="tile-tab">Housing &amp; energy</span></span><strong>Energy &amp; fuel costs</strong><span class="tile-txt">Brent settled at $95.44 on Nov 27, its first weekly gain of November.</span></a><a class="tile" href="#sec-iran" data-t="housing"><span class="tile-meta"><span class="tile-date">Nov 28</span><span class="tile-tab">Housing &amp; energy</span></span><strong>Iran war &amp; shipping</strong><span class="tile-txt">Saudi Arabia reported a strike on its Jazan refinery (Nov 26); other reports unverified.</span></a><a class="tile" href="#sec-fed" data-t="jobs"><span class="tile-meta"><span class="tile-date">Nov 28</span><span class="tile-tab">Jobs &amp; the Fed</span></span><strong>Fed policy &amp; markets</strong><span class="tile-txt">S&amp;P 500 closed at 7,297.49, up 5.6% on the week; December hike still priced as likely.</span></a><a class="tile" href="#sec-mortgage" data-t="housing"><span class="tile-meta"><span class="tile-date">Nov 27</span><span class="tile-tab">Housing &amp; energy</span></span><strong>Mortgage rates</strong><span class="tile-txt">30-year average 7.21% (Freddie Mac, Nov 25), down from 7.28%.</span></a><a class="tile" href="#sec-pce" data-t="prices"><span class="tile-meta"><span class="tile-date">Nov 27</span><span class="tile-tab">Prices</span></span><strong>PCE inflation &amp; GDP</strong><span class="tile-txt">October PCE 3.8% y/y, core 3.3%. Q3 GDP revised up to 4.3% from 3.4%.</span></a><a class="tile" href="#sec-sentiment" data-t="jobs"><span class="tile-meta"><span class="tile-date">Nov 27</span><span class="tile-tab">Jobs &amp; the Fed</span></span><strong>Consumer confidence</strong><span class="tile-txt">Conference Board index jumped to 103.3 from 91.9; inflation expectations 5.7%.</span></a><a class="tile" href="#sec-forecast" data-t="forecasts"><span class="tile-meta"><span class="tile-date">Nov 22</span><span class="tile-tab">Forecasts</span></span><strong>Forecast scorecard</strong><span class="tile-txt">95% ranges: 17 of 18 resolved inside. 80% ranges: 6 of 8. The Dec 9 Fed decision is pending.</span></a><a class="tile" href="#sec-home-prices" data-t="housing"><span class="tile-meta"><span class="tile-date">Nov 18</span><span class="tile-tab">Housing &amp; energy</span></span><strong>Home prices &amp; builders</strong><span class="tile-txt">Builder confidence fell to 25, the lowest since April 2012 (NAHB; secondary report).</span></a></div>
+  <details class="older-updates"><summary><span class="arrow" aria-hidden="true">▼</span><span class="lbl-show">Show 4 more recent updates</span><span class="lbl-hide">Hide more updates</span></summary>
+  <div class="tile-grid" style="margin-top:10px"><a class="tile" href="#sec-elections" data-t="civic"><span class="tile-meta"><span class="tile-date">Nov 18</span><span class="tile-tab">Elections &amp; action</span></span><strong>2026 midterm results</strong><span class="tile-txt">Seat counts and economic impact; Senate races updated through Nov 18.</span></a><a class="tile" href="#sec-ppi" data-t="prices"><span class="tile-meta"><span class="tile-date">Nov 13</span><span class="tile-tab">Prices</span></span><strong>Producer prices (PPI)</strong><span class="tile-txt">October PPI +0.3%; up 6.5% over 12 months, the highest since November 2022.</span></a><a class="tile" href="#sec-cpi-trend" data-t="prices"><span class="tile-meta"><span class="tile-date">Nov 11</span><span class="tile-tab">Prices</span></span><strong>Consumer prices (CPI)</strong><span class="tile-txt">October CPI rose 0.4%, hotter than expected; BLS did not publish a 12-month rate.</span></a><a class="tile" href="#sec-unemployment" data-t="jobs"><span class="tile-meta"><span class="tile-date">Nov 7</span><span class="tile-tab">Jobs &amp; the Fed</span></span><strong>Unemployment</strong><span class="tile-txt">October payrolls +165,000; unemployment 4.1%.</span></a></div></details>
+  <h3>Browse by topic</h3>
+  <div class="topic-grid"><a class="topic-card" href="#t-prices" data-t="prices"><strong>Prices</strong><span>CPI, PCE, chained CPI, regional gaps, groceries, producer prices, notable movers</span></a><a class="topic-card" href="#t-housing" data-t="housing"><strong>Housing &amp; energy</strong><span>Shelter costs, mortgage rates, home prices, energy and fuel, the Iran war</span></a><a class="topic-card" href="#t-jobs" data-t="jobs"><strong>Jobs &amp; the Fed</strong><span>Unemployment, JOLTS, consumer sentiment, CBO outlook, Federal Reserve</span></a><a class="topic-card" href="#t-health" data-t="health"><strong>Health &amp; benefits</strong><span>Health insurance, Medicare, Medicaid, SNAP, uninsured rate</span></a><a class="topic-card" href="#t-forecasts" data-t="forecasts"><strong>Forecasts</strong><span>Ranges for upcoming releases, scored against what happened</span></a><a class="topic-card" href="#t-civic" data-t="civic"><strong>Elections &amp; action</strong><span>Midterm results and ways to track elected officials</span></a><a class="topic-card" href="#t-sources" data-t="sources"><strong>Sources</strong><span>Official sources, the verification log and how to check the numbers</span></a></div>
+</section>
+
+<section data-tab="home" id="sec-reliability">
   <h2>A note on data reliability</h2>
   <div class="note warn">
     Two things worth knowing before trusting any single month's number too much. First, the 2025 government shutdown caused BLS to skip publishing October and November 2025 CPI data entirely — those gaps distort some of the year-over-year comparisons still working through the system in 2026. Second, a federal watchdog report found that while BLS "took steps to fix data release failures," it concluded more safeguards are still needed — a reminder that even official releases carry some operational risk right now. None of this means the numbers below are wrong, just that they deserve the usual caution around revisions (CPI data can be revised for up to 5 years; jobs data gets revised monthly, sometimes by over 100,000 as happened with May/June 2026).
   </div>
 </section>
 
-<section>
+<section data-tab="prices">
   <h2 id="sec-cpi-trend">3-month trend — headline &amp; core inflation</h2>
   <p class="subnote">All figures are 12-month (year-over-year) percent change, not seasonally adjusted, from BLS CPI news releases. BLS could not publish an October 2026 12-month change for most items (see the November 11 update), so the table stops at September.</p>
   <div class="table-wrap"><div class="scroll-hint">↔ swipe to see all columns</div><div class="table-scroll"><table class="trend-table">
@@ -320,7 +362,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>The summer cooling story has reversed, mostly at the gas pump. Prices are 3.7% higher than a year ago, but excluding food and energy the rate is 2.6%, so most of the jump comes from fuel. Gas fell back slightly in October (see Energy), but borrowing costs (Mortgage and Fed sections) remain high.</div>
 </section>
 
-<section>
+<section data-tab="prices">
   <h2 id="sec-pce">PCE — the Fed's actual preferred gauge</h2>
   <p class="subnote">Personal Consumption Expenditures price index, from BEA's Personal Income and Outlays report. This is the inflation measure the Fed's 2% target is actually defined against — not CPI. September data was released October 29, the same day as the advance estimate of third-quarter GDP (BEA). BEA also revised earlier figures, so older months may differ slightly from what this dashboard showed previously.</p>
   <div class="table-wrap"><div class="scroll-hint">↔ swipe to see all columns</div><div class="table-scroll"><table class="trend-table">
@@ -363,10 +405,13 @@
       <div class="period">annualized, Q3 2026 (Q2: 2.2%); BEA, Oct 29</div>
     </div>
   </div>
+  <div class="note warn" style="margin-top:12px;">
+    <strong>Update, November 27: October PCE inflation was 3.8% over 12 months and core PCE 3.3%, the highest core reading since November 2023.</strong> BEA's Personal Income and Outlays report (released November 25) shows the headline PCE price index up 0.3% on the month (3.8% over 12 months, from 3.7% in September) and core up 0.3% (3.3%, from 3.1%). Real consumer spending was flat on the month and the saving rate rose to 4.1% from 3.6% (reported by <a href="https://www.fxbrokertrust.com/insights/october-pce-core-at-33-december-hike-odds-rise" target="_blank" rel="noopener">FX Broker Trust</a>). Secondary reporting: I did not retrieve BEA's release; <a href="https://www.wichitaliberty.org/economics/october-2026-pce-inflation-report/" target="_blank" rel="noopener">a summary by Voice for Liberty</a> says the 12-month rates were read from a chart in the release and are rounded to one decimal, and that BEA also revised April through September data. <br><br><strong>Also released November 25: the second estimate of third-quarter GDP, revised up to 4.3% from 3.4%.</strong> Per a <a href="https://www.stocktitan.net/articles/q3-2026-gdp-second-estimate" target="_blank" rel="noopener">StockTitan summary of BEA data</a> (secondary), BEA attributes the revision to investment and consumer spending; real final sales to private domestic purchasers grew 5.8% (from 4.9%); the Q3 PCE price index was 2.1% annualized (core 2.5%), unchanged. Quarterly annualized rates and 12-month rates measure different things, so the 2.1% and the 3.8% are not in conflict. BEA's third estimate is due December 23.
+  </div>
+  <details class="older-updates"><summary><span class="arrow" aria-hidden="true">▼</span><span class="lbl-show">Show background, earlier updates &amp; sources (4)</span><span class="lbl-hide">Hide background, earlier updates &amp; sources</span></summary>
   <div class="note" style="margin-top:12px;">
     <strong>Update, November 18: October retail sales rose 0.2%, a little more than expected.</strong> The Census Bureau reports retail sales rose 0.2% to $748.2 billion in October (consensus +0.1%), after September was revised up to +0.8%; excluding autos and gas, sales rose 0.5% (<a href="https://finance.yahoo.com/markets/live/stock-market-today-tuesday-november-17-dow-sp-500-nasdaq-nvidia-earnings-retail-sales-143848454.html" target="_blank" rel="noopener">Yahoo Finance</a>; <a href="https://www.stocktitan.net/articles/stock-market-today-live-november-17-2026" target="_blank" rel="noopener">StockTitan</a>; secondary reports, since I did not retrieve the Census release). These figures are not adjusted for inflation: with prices rising 0.4% in October (CPI), a 0.2% gain in dollars means the quantity of goods bought was likely flat or lower. That comparison is mine; October PCE, the inflation-adjusted measure, is due November 25.
   </div>
-  <details class="older-updates"><summary><span class="arrow" aria-hidden="true">▼</span><span class="lbl-show">Show background, earlier updates &amp; sources (3)</span><span class="lbl-hide">Hide background, earlier updates &amp; sources</span></summary>
   <div class="note warn" style="margin-top:12px;">
     <strong>Update, October 29: PCE inflation re-accelerated in September, and the economy grew faster in the third quarter.</strong> BEA reports the PCE price index rose 0.5% in September and 3.6% from a year earlier (3.4% in August), while core PCE (excluding food and energy) rose 0.3% and 3.1% (3.0% in August) (<a href="https://www.bea.gov/news/2026/personal-income-and-outlays-september-2026" target="_blank" rel="noopener">BEA, Personal Income and Outlays</a>). August's cooling was therefore a one-month pause, not a trend. Personal income rose 0.2%, spending rose 0.5%, but real (inflation-adjusted) spending was essentially flat and real disposable income fell 0.3%. The saving rate was 3.8%. Separately, BEA's advance estimate has real GDP growing at a 3.4% annual rate in the third quarter, up from 2.2% in the second, led by investment and consumer spending, with real final sales to private domestic purchasers up 4.9% (<a href="https://www.bea.gov/news/2026/gdp-advance-estimate-3rd-quarter-2026" target="_blank" rel="noopener">BEA, Q3 GDP advance estimate</a>). Within that report, the quarter's PCE price index rose at a 2.1% annualized rate (core 2.5%), well below the 12-month figures because it covers only three months; the two measures are not comparable. The GDP figure is an advance estimate and will be revised; the second estimate is due November 25, as is the October PCE report. I did not compare these results with economists' forecasts, which I could not verify.
   </div>
@@ -382,7 +427,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>September's PCE reading shows inflation re-accelerating after August's pause, which is consistent with the Fed's decision to keep the door open to a hike. After inflation, household spending was flat and real disposable income fell, so a strong GDP number does not mean budgets are loosening.</div>
 </section>
 
-<section>
+<section data-tab="prices" id="sec-chained">
   <h2>Chained CPI &amp; what it means for your paycheck</h2>
   <div class="stat-grid">
     <div class="stat">
@@ -412,7 +457,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>If you or someone you support relies on Social Security, the 3.6% COLA is now set for 2027. Compare it with your own expenses: it is meant to match price increases for a typical household, and gas, medical and housing costs may weigh differently for you. See the Medicare section for the Part B premium that will be deducted from many checks.</div>
 </section>
 
-<section>
+<section data-tab="prices" id="sec-regional">
   <h2>Regional divergence</h2>
   <p class="subnote">All-items CPI-U, 12-month percent change, September 2026 (BLS regional releases of October 14). Core and shelter are shown where I could read them from the release.</p>
   <div class="table-wrap"><div class="scroll-hint">↔ swipe to see all columns</div><div class="table-scroll"><table class="trend-table">
@@ -453,7 +498,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>The national number may not describe your actual cost of living. If you're in the Northeast or Midwest, budget as if inflation is closer to 4%, not 3.7%. In the South and West, the squeeze is lighter, though gas prices are rising everywhere.</div>
 </section>
 
-<section>
+<section data-tab="prices">
   <h2 id="sec-groceries">Groceries (food)</h2>
   <div class="stat-grid">
     <div class="stat">
@@ -493,7 +538,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>Grocery prices are rising far more slowly than gas, about 1.8% a year for groceries, so the squeeze on food budgets is currently easing. If you or someone you know relies on SNAP, this is the exact cost pressure landing at the same time benefits are shrinking — a real, compounding hit to food budgets.</div>
 </section>
 
-<section>
+<section data-tab="housing">
   <h2 id="sec-housing">Housing costs (shelter CPI)</h2>
   <p class="subnote">12-month percent change, not seasonally adjusted, from BLS CPI news releases.</p>
   <div class="table-wrap"><div class="scroll-hint">↔ swipe to see all columns</div><div class="table-scroll"><table class="trend-table">
@@ -527,7 +572,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>Rent growth remains modest (about 2.8% a year), which is the steadier part of this month's update. But shelter ticked back up in September, so don't count on big rent relief at your next lease renewal.</div>
 </section>
 
-<section>
+<section data-tab="housing">
   <h2 id="sec-mortgage">Mortgage rates</h2>
   <div class="stat-grid">
     <div class="stat">
@@ -552,9 +597,12 @@
     </div>
   </div>
   <div class="note warn" style="margin-top:12px;">
+    <strong>Update, November 27: the 30-year rate eased to 7.21% from 7.28%.</strong> Freddie Mac's <a href="https://www.freddiemac.com/pmms" target="_blank" rel="noopener">Primary Mortgage Market Survey</a> (week ending November 25) shows the 30-year average at 7.21% (6.23% a year ago) and the 15-year at 6.54% (down from 6.66%; 5.51% a year ago). That is the first weekly decline after last week's rise. The survey averages rates offered from the prior Thursday through Wednesday, so it does not yet reflect Thanksgiving-week moves. I read these figures from Freddie Mac's page directly; I did not retrieve the accompanying press release.
+  </div>
+  <details class="older-updates"><summary><span class="arrow" aria-hidden="true">▼</span><span class="lbl-show">Show background, earlier updates &amp; sources (7)</span><span class="lbl-hide">Hide background, earlier updates &amp; sources</span></summary>
+  <div class="note warn" style="margin-top:12px;">
     <strong>Update, November 22: the 30-year rate rose to 7.28% from 7.11%, ending a four-week decline.</strong> Freddie Mac (<a href="https://www.globenewswire.com/news-release/2026/11/19/3406994/0/en/mortgage-rates-average-7-28.html" target="_blank" rel="noopener">press release, Nov 19</a>) reports the 30-year average at 7.28% (6.26% a year ago) and the 15-year at 6.66% (up from 6.45%). That is the first weekly rise since early October and fits the jump in Treasury yields that followed the hot October CPI and producer-price reports; this week's average therefore reflects that move (my interpretation, not Freddie Mac's). The 10-year yield has since fallen to about 4.92% as investors fled stocks, which would ease pressure on rates if it holds, but mortgage rates can lag Treasury moves by a week or more.
   </div>
-  <details class="older-updates"><summary><span class="arrow" aria-hidden="true">▼</span><span class="lbl-show">Show background, earlier updates &amp; sources (6)</span><span class="lbl-hide">Hide background, earlier updates &amp; sources</span></summary>
   <div class="note" style="margin-top:12px;">
     <strong>Update, November 12: the 30-year rate fell for a fourth straight week, to 7.11%, the lowest in seven weeks.</strong> Freddie Mac (<a href="https://www.globenewswire.com/news-release/2026/11/12/3402013/0/en/mortgage-rates-decline-for-fourth-consecutive-week-to-7-11.html" target="_blank" rel="noopener">press release, Nov 12</a>) reports the weekly average slipped from 7.18% to 7.11%, and the 15-year from 6.57% to 6.45%; a year ago the 30-year was 6.24%. Freddie Mac's chief economist Sam Khater called it "a welcome development." This week's average does not capture Thursday's jump in the 10-year yield to about 5.1% after the hot October CPI report (see the Federal Reserve section). Freddie Mac's weekly figure reflects earlier days in the week, so a move higher in the next readings is possible; that is my inference, not Freddie Mac's forecast.
   </div>
@@ -579,7 +627,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>If you're house-hunting or refinancing, borrowing is materially more expensive than a year ago: on a $300,000 loan at 7.28% versus 6.26% a year ago, about $204 a month more (about $2,053 versus $1,849, principal and interest only). A quote near 7.4% is not a lender's error, it's where the market is, though the pause is a small sign rates may be stabilizing.</div>
 </section>
 
-<section>
+<section data-tab="housing">
   <h2 id="sec-home-prices">Home prices (Case-Shiller)</h2>
   <p class="subnote">S&amp;P Cotality Case-Shiller U.S. National Home Price Index — actual sale prices, not rent/OER like CPI shelter above.</p>
   <div class="stat-grid">
@@ -623,7 +671,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>If you own a home, don't assume rising list prices mean rising real wealth — adjusted for inflation, typical home equity has been shrinking for over a year. If you're buying, this modest price growth is one of the more buyer-friendly signals on this page.</div>
 </section>
 
-<section>
+<section data-tab="housing">
   <h2 id="sec-energy">Energy &amp; fuel costs</h2>
   <p class="subnote">12-month percent change, not seasonally adjusted, from BLS CPI news releases.</p>
   <div class="table-wrap"><div class="scroll-hint">↔ swipe to see all columns</div><div class="table-scroll"><table class="trend-table">
@@ -664,9 +712,15 @@
     </div>
   </div>
   <div class="note" style="margin-top:12px;">
+    <strong>Update, November 28: Brent settled at $95.44 on Friday, down 1.2% on the day but up about 3% for the week, its first weekly gain of November.</strong> <a href="https://political.org/2026/11/27/oil-posts-first-weekly-gain-of-november-as-attacks-on-tankers-and-saudi-facilities-revive-supply-fears/" target="_blank" rel="noopener">Political.org</a> (secondary) reports WTI at $83.08 (down 0.9% for the week) and attributes the weekly gain to renewed supply fears after reported attacks in the Gulf (see the Iran war section). This resolves the conflicting November 25 quotes I flagged yesterday: Brent was near $90 to $92 midweek and ended the week higher. I could not retrieve the exchange settlement or a wire report directly, so treat the figures as secondary. OPEC+ is expected to meet Sunday, November 29; per anonymous sources cited by the same report it is expected to hold output, which is unconfirmed until the group announces it. I found no new confirmed AAA gas reading after $3.75 on November 18.
+  </div>
+  <details class="older-updates"><summary><span class="arrow" aria-hidden="true">▼</span><span class="lbl-show">Show background, earlier updates &amp; sources (12)</span><span class="lbl-hide">Hide background, earlier updates &amp; sources</span></summary>
+  <div class="note" style="margin-top:12px;">
+    <strong>Update, November 27: Brent was reported near $90 to $92 on November 25; I could not confirm which figure is right.</strong> One market recap quotes Brent up 2.47% to $90.47 in its text but $92.39 in its price ticker (both attributed to Yahoo Finance data; <a href="https://freekonomist.com/en/news/markets-today-2026-11-25/" target="_blank" rel="noopener">Freekonomist</a>, secondary), and gives no reason for the move. Either figure is at or just below the $92.57 settlement reported for November 20. I found no new confirmed AAA gas reading after $3.75 on November 18.
+  </div>
+  <div class="note" style="margin-top:12px;">
     <strong>Update, November 22: Brent fell for a third straight week, settling at $92.57 on November 20; I found no new confirmed gas reading after $3.75 on November 18.</strong> Brent's January contract settled at $92.57, down 3.4% for the week from $95.84 on November 13 and up 0.6% on Friday after reports of a tanker fire near the Strait of Hormuz; the source says Brent is down about a fifth in November as Middle East supply recovered and the U.S. held off on renewed strikes on Iran, and cites the IEA as saying global supply is back in surplus (<a href="https://financefeeds.com/brent-crude-oil-price-92-57-saturday-week-ahead-opec-plus-29-november-bull-96-bear-89/" target="_blank" rel="noopener">FinanceFeeds</a>; secondary). A market-data ticker showed Brent near $89.95 and U.S. crude (WTI) near $83.4 on Friday, so quotes differ by contract and time (The Closing Print). OPEC+ meets November 29 to decide 2027 production levels. AAA pump-price data I could find after November 18 were undated or inconsistent, so the gas card is unchanged.
   </div>
-  <details class="older-updates"><summary><span class="arrow" aria-hidden="true">▼</span><span class="lbl-show">Show background, earlier updates &amp; sources (10)</span><span class="lbl-hide">Hide background, earlier updates &amp; sources</span></summary>
   <div class="note" style="margin-top:12px;">
     <strong>Update, November 18: gas fell to about $3.75 while Brent held near $93.</strong> AAA's site showed a national average of $3.7502 as of November 18 (<a href="https://gasprices.aaa.com/" target="_blank" rel="noopener">AAA</a>; the page's other figures were inconsistent, so treat this as approximate), down from about $3.91 on November 12. On November 17, Brent settled at $93.14 a barrel (+0.8%) and U.S. crude (WTI) at $86.01 (+0.3%), and Brent's front-month premium over later contracts has narrowed to about $2.80 from more than $3 a month earlier (<a href="https://www.rigzone.com/news/wire/oil_prices_swing_as_gulf_attacks_continue-17-nov-2026-185107-article/" target="_blank" rel="noopener">Rigzone, Reuters wire</a>). Brent is up more than 50% for the year. Gas usually follows crude with a lag of a week or two, so continued declines depend on crude staying near current levels.
   </div>
@@ -701,7 +755,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>The relief at the pump this dashboard tracked through early summer is over, at least for now. At about $4.16, a driver using 50 gallons a month pays roughly $57 more than a year ago, a little less than at the Oct 1 peak. Diesel users (trucking, farming, delivery) are not seeing the same relief.</div>
 </section>
 
-<section>
+<section data-tab="housing" id="sec-iran">
   <h2>Impact of the Iran war &amp; Middle East shipping crisis</h2>
   <p class="subnote">This section now covers two chokepoints, not one — see the Sept 18-19 update below for why.</p>
   <div class="stat-grid">
@@ -727,9 +781,12 @@
     </div>
   </div>
   <div class="note warn" style="margin-top:12px;">
+    <strong>Update, November 28: Saudi Arabia reported a projectile strike on its Jazan refinery on November 26; supply fears pushed Brent to its first weekly gain of November.</strong> <a href="https://political.org/2026/11/27/oil-posts-first-weekly-gain-of-november-as-attacks-on-tankers-and-saudi-facilities-revive-supply-fears/" target="_blank" rel="noopener">Political.org</a> (secondary) says the Saudi Energy Ministry reported that the Jazan refinery was hit on Thursday, November 26, temporarily halting some operations and killing one worker, and that the kingdom blamed the Iran-aligned Houthi militia. The same report says the Ras Tanura refinery was attacked a day earlier, but it calls that attack "claimed" without saying by whom, and says tankers near the Strait of Hormuz "continued to be attacked" without naming incidents, dates or casualties. I could not confirm any of these from an official or wire source, so only the Saudi ministry's statement on Jazan should be treated as reported fact, and the blame for it is the kingdom's attribution.
+  </div>
+  <details class="older-updates"><summary><span class="arrow" aria-hidden="true">▼</span><span class="lbl-show">Show 20 earlier updates</span><span class="lbl-hide">Hide earlier updates</span></summary>
+  <div class="note warn" style="margin-top:12px;">
     <strong>Update, November 22 (where things stand): shipping risk persists near Hormuz, but oil keeps falling as supply recovers.</strong> A tanker fire near the Strait of Hormuz was reported on Friday, November 20, lifting Brent slightly, while Brent fell for a third week, to $92.57, as Gulf supply recovered and the U.S. held off on renewed strikes, per one secondary source (<a href="https://financefeeds.com/brent-crude-oil-price-92-57-saturday-week-ahead-opec-plus-29-november-bull-96-bear-89/" target="_blank" rel="noopener">FinanceFeeds</a>); I did not find confirmation from a wire service of the tanker incident. Earlier updates are in the collapsed list below.
   </div>
-  <details class="older-updates"><summary><span class="arrow" aria-hidden="true">▼</span><span class="lbl-show">Show 19 earlier updates</span><span class="lbl-hide">Hide earlier updates</span></summary>
   <div class="note warn" style="margin-top:12px;">
     <strong>Update, November 18 (where things stand): talks continue on and off while attacks in the Gulf persist.</strong> As of November 17, vessel attacks were reported in and around the Strait of Hormuz; Iran targeted Bahrain for the third time in less than a week and threatened civilian infrastructure near U.S. or Israeli bases if its own sites are struck; and a U.S. military official said U.S. warplanes hit an Iranian missile launch site on Qeshm Island. Qatar said its mediation is continuing, Iranian President Masoud Pezeshkian said Iran wants to leave the "neither war nor peace" situation through diplomacy, and President Trump was reportedly reluctant to order mass attacks after the Democrats' midterm victory (<a href="https://www.rigzone.com/news/wire/oil_prices_swing_as_gulf_attacks_continue-17-nov-2026-185107-article/" target="_blank" rel="noopener">Rigzone, Reuters wire</a>; the Trump report is described only as "reportedly"). Brent settled at $93.14. The collapsed list below holds the earlier updates.
   </div>
@@ -796,7 +853,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>This single geopolitical event is responsible for a meaningful chunk of the inflation you've felt all year — roughly 0.6 points of it. It's not resolved, so don't assume energy prices are done reacting to it.</div>
 </section>
 
-<section>
+<section data-tab="health">
   <h2 id="sec-medical">Health insurance &amp; medical care</h2>
   <div class="stat-grid">
     <div class="stat">
@@ -831,7 +888,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>Medical costs are cooling, which is good news for your wallet if you pay out of pocket. But remember: there's no clean way to track your specific health insurance premium trend nationally — your plan's renewal could still rise more than this number suggests.</div>
 </section>
 
-<section>
+<section data-tab="health" id="sec-medicare">
   <h2>Medicare</h2>
   <div class="stat-grid">
     <div class="stat">
@@ -871,7 +928,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>If you're on Medicare, your Part B premium already rose nearly 10% for 2026 — that's locked in regardless of what happens with broader inflation. Budget for continued increases; program spending is growing faster than general prices.</div>
 </section>
 
-<section>
+<section data-tab="health" id="sec-medicaid">
   <h2>Medicaid</h2>
   <div class="stat-grid">
     <div class="stat">
@@ -903,7 +960,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>If you or a family member relies on Medicaid, program spending is growing quickly, but that doesn't guarantee your own benefits or provider access will improve — eligibility rules are tightening even as total spending rises.</div>
 </section>
 
-<section>
+<section data-tab="health" id="sec-snap">
   <h2>SNAP (food stamps)</h2>
   <div class="stat-grid">
     <div class="stat">
@@ -954,7 +1011,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>If you or someone you know is on SNAP, this is the most direct and immediate hit on this entire dashboard — millions have already lost benefits while food prices keep climbing. Check eligibility rules directly if your status may have changed.</div>
 </section>
 
-<section>
+<section data-tab="jobs">
   <h2 id="sec-unemployment">Unemployment</h2>
   <p class="subnote">Seasonally adjusted U-3 unemployment rate, from BLS Employment Situation reports. October report released November 6; next report in early December. Earlier months reflect BLS revisions.</p>
   <div class="table-wrap"><div class="scroll-hint">↔ swipe to see all columns</div><div class="table-scroll"><table class="trend-table">
@@ -1037,7 +1094,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>If you're job-hunting, hiring slowed sharply in September, so searches may take longer than they did in the spring. Low layoff claims mean most people who have jobs are keeping them; the squeeze is on finding the next one.</div>
 </section>
 
-<section>
+<section data-tab="jobs" id="sec-jolts">
   <h2>Job openings &amp; labor turnover (JOLTS) — a leading indicator</h2>
   <p class="subnote">September 2026 data, released November 3, 2026 (preliminary). The next JOLTS release (October data) is December 1, 2026.</p>
   <div class="stat-grid">
@@ -1078,7 +1135,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>If you're considering a job change, September's 7.5M openings and a quits rate that rose to 2.1% suggest a slightly more active market than a month ago, though hiring is still modest.</div>
 </section>
 
-<section>
+<section data-tab="prices" id="sec-ppi">
   <h2>Producer prices (PPI) — a leading indicator</h2>
   <p class="subnote">Measures prices businesses receive for goods/services before they reach consumers — often a preview of future CPI.</p>
   <div class="stat-grid">
@@ -1122,7 +1179,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>This won't hit your wallet directly today, but it's an early warning system, and September's reading was alarming. If you run a business that relies on trucking or freight, expect input costs to stay high, and expect some of it to reach shelf prices over the coming months.</div>
 </section>
 
-<section>
+<section data-tab="prices" id="sec-movers">
   <h2>Other notable price movers</h2>
   <div class="stat-grid">
     <div class="stat">
@@ -1147,7 +1204,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>If you travel by air, budget noticeably more than last year, even with this month's slight easing. Tariff effects are harder to isolate, but expect continued upward pressure on imported goods and construction materials.</div>
 </section>
 
-<section>
+<section data-tab="jobs" id="sec-sentiment">
   <h2>Consumer sentiment — how people feel about all this</h2>
   <p class="subnote">University of Michigan Surveys of Consumers, October 2026 final reading (released Oct 23); the preliminary reading (Oct 9) is described in the update below. The next preliminary reading is due in November.</p>
   <div class="stat-grid">
@@ -1172,10 +1229,13 @@
       <div class="period">Oct final (preliminary 44.7), down 8.3% from September</div>
     </div>
   </div>
+  <div class="note warn" style="margin-top:12px;">
+    <strong>Update, November 27: the Conference Board's consumer confidence index jumped about 11 points to 103.3 in November, from 91.9 in October.</strong> The Conference Board's <a href="https://www.prnewswire.com/news-releases/us-consumer-confidence-surged-in-november-302949447.html" target="_blank" rel="noopener">press release (November 24)</a> reports the Present Situation index up 13.7 points to 132.8 and the Expectations index up 9.9 points to 83.6. The share saying jobs are plentiful rose to 30.8% (from 26.2%) and the share saying jobs are hard to get fell to 18.4% (from 21.4%). Consumers' average 12-month inflation expectation fell for a second month, to 5.7%, which is still elevated, and write-in comments still cited high prices. Senior economist Fergus McCormick attributed the rally "potentially" to lower uncertainty after the midterm elections; that is the Conference Board's interpretation, not a measured cause. The preliminary results cover November 1 to 17, so they predate the late-November stock-market swings. This is a different survey from the University of Michigan index below; the two use different methods and can diverge.
+  </div>
+  <details class="older-updates"><summary><span class="arrow" aria-hidden="true">▼</span><span class="lbl-show">Show background, earlier updates &amp; sources (6)</span><span class="lbl-hide">Hide background, earlier updates &amp; sources</span></summary>
   <div class="note" style="margin-top:12px;">
     <strong>Update, November 7: Michigan's preliminary November sentiment rose to 51.0 from 48.0.</strong> The reading beat the 47.5 economists expected (reported by <a href="https://www.stocktitan.net/articles/stock-market-today-live-november-6-2026" target="_blank" rel="noopener">StockTitan, citing CNBC</a>; secondary report, I did not retrieve the University of Michigan release, so inflation expectations and the final November reading are not included). It is still low by historical standards, and preliminary figures are revised.
   </div>
-  <details class="older-updates"><summary><span class="arrow" aria-hidden="true">▼</span><span class="lbl-show">Show background, earlier updates &amp; sources (5)</span><span class="lbl-hide">Hide background, earlier updates &amp; sources</span></summary>
   <div class="note" style="margin-top:12px;">
     <strong>Update, November 5: the Conference Board's October index rebounded, unlike Michigan's.</strong> The Conference Board's Consumer Confidence Index rose 7.5 points to 91.7 in October (consensus 81.0), with Present Situation at 120.4 and Expectations at 72.6, still below the 80 level the Board treats as a recession warning (<a href="https://verifiedinvesting.com/blogs/us-economic-metrics/cb-consumer-confidence-october-2026" target="_blank" rel="noopener">Verified Investing summary, Oct 27</a>; secondary report, I did not retrieve the Conference Board release). The article links the rebound to easing gasoline prices from September. The two surveys disagree (Michigan's final October reading was 48.0, a five-month low), likely because they ask different questions and weight different groups, so I treat neither alone as the answer.
   </div>
@@ -1197,7 +1257,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>If you've been feeling more pessimistic about the economy lately, the data says you're far from alone — this is one of the lowest readings on record, and it's not just a partisan reaction. Rising inflation expectations can also become self-fulfilling: if enough people expect higher prices, businesses and workers start pricing and bargaining accordingly.</div>
 </section>
 
-<section>
+<section data-tab="jobs" id="sec-cbo">
   <h2>CBO fiscal &amp; economic outlook</h2>
   <p class="subnote">From CBO's February 2026 Budget and Economic Outlook — nonpartisan by statutory mandate, produced for Congress regardless of which party controls it.</p>
   <div class="stat-grid">
@@ -1238,7 +1298,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>This doesn't affect your budget today, but it shapes the environment your taxes, interest rates, and benefits sit in for the next decade. Rising federal debt tends to put upward pressure on borrowing costs over time, including mortgage rates.</div>
 </section>
 
-<section>
+<section data-tab="jobs" id="sec-fed">
   <h2>Federal Reserve policy</h2>
   <div class="stat-grid">
     <div class="stat">
@@ -1258,9 +1318,15 @@
     </div>
   </div>
   <div class="note warn" style="margin-top:12px;">
-    <strong>Update, November 22: the S&amp;P 500 fell into a correction in its worst week in over 18 months, while Fed minutes showed broad support for more rate hikes.</strong> For the week ending November 20, the S&amp;P 500 fell 8.6%, the Dow 8.0%, the Nasdaq 10.0% and the Russell 2000 7.5%. On Friday alone the S&amp;P 500 fell 3.7% to 6,910.39, which is more than 10% below its October 6 record (a correction), the Dow fell 1.9% to 48,147.33 and the Nasdaq fell 5.3% to 22,617.73, which puts it below where it started 2026 (<a href="https://www.yakimaherald.com/news/nation_and_world/business/how-major-us-stock-indexes-fared-friday-11-20-2026/article_963ce6d2-85a3-5fd6-981d-e60b72a58fbb.html" target="_blank" rel="noopener">AP, via Yakima Herald</a>). The VIX volatility index closed near 36 and the 10-year yield fell to about 4.92% from 5.15% a week earlier (<a href="https://www.theclosingprint.net/2026/11/post-market-and-weekly-summary-2026-11-20/" target="_blank" rel="noopener">The Closing Print</a>; secondary). That source attributed the Friday sell-off to profit-taking in AI-linked chip, memory and power stocks, and said Nvidia fell about 14% on reports of an SEC accounting probe and a congressional inquiry; I could not confirm those reports from a second source, so treat them as unverified. <strong>Fed minutes</strong> (released November 18): the Fed held rates at 3.75%-4.00% on October 28 by a 10-2 vote, with Governor Lisa Cook and Cleveland Fed President Beth Hammack dissenting in favor of a quarter-point hike. The minutes say "almost all" officials expected further hikes, "some" wanted one in October, "a couple" would consider more than a quarter point in December if inflation data are unfavorable, and "many" called the AI buildout "a material source of inflation risk" (<a href="https://stockanalysis.com/news/fed-minutes-october-2026/" target="_blank" rel="noopener">StockAnalysis, summarizing the minutes</a>; secondary; I did not retrieve the Fed text). Futures fully price a quarter-point December hike, with low odds of a half point. The Fed meets December 8-9; none of this is a decision.
+    <strong>Update, November 28: stocks rallied in the holiday-shortened session on Friday; the S&amp;P 500 gained 5.6% for the week.</strong> <a href="https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-184551517.html" target="_blank" rel="noopener">Yahoo Finance</a> reports Friday's closes (a half-day; markets were closed Thursday): S&amp;P 500 7,297.49 (+1.6%), Dow 50,774.94 (+1.2%), Nasdaq Composite 24,129.50 (+2.3%) and Russell 2000 2,750.30 (+1.7%). It calls the S&amp;P 500's weekly gain its biggest since April 2025; the Dow rose 5.5% and the Nasdaq 6.7% on the week. That follows the week ending November 20, when the S&amp;P 500 fell 8.6% into a correction, so most of that decline has been recovered. The reports I found give no single cause for the rebound, so I am not attributing one. Nothing in these figures changes the Fed picture reported on November 27: markets still priced a December 9 hike as very likely, and I found no new Fed communication.
   </div>
   <details class="older-updates"><summary><span class="arrow" aria-hidden="true">▼</span><span class="lbl-show">Show background, earlier updates &amp; sources</span><span class="lbl-hide">Hide background, earlier updates &amp; sources</span></summary>
+  <div class="note warn" style="margin-top:12px;">
+    <strong>Update, November 27: after the hot PCE report, markets price a December hike as nearly certain; stocks closed mixed on November 25.</strong> CME FedWatch odds of a 25 basis point hike on December 9 were reported at about 94% to 98% after the PCE release (the figure varies by source and time; <a href="https://www.fxbrokertrust.com/insights/october-pce-core-at-33-december-hike-odds-rise" target="_blank" rel="noopener">FX Broker Trust</a>), which would lift the target range from 3.75%-4.00% to 4.00%-4.25%. On November 25, per Yahoo Finance quotes as summarized by <a href="https://freekonomist.com/en/news/markets-today-2026-11-25/" target="_blank" rel="noopener">Freekonomist</a> (secondary), the S&amp;P 500 closed at 7,182.78 (-0.25%), the Dow at 50,182.95 (+0.33%) and the Nasdaq Composite at 23,585.80 (-0.62%), after a much deeper intraday slide; the 10-year yield closed at 4.848%. The S&amp;P 500 closed November 20 at 6,910.39, so the index has recovered since that low. The same report says the administration proposed new tariffs of up to 20% on China, the EU and 12 other partners, starting in January at the earliest after public comment; I could not verify the details of that proposal from a primary source, so treat it as unconfirmed. Thanksgiving-day and Friday trading are not included.
+  </div>
+  <div class="note warn" style="margin-top:12px;">
+    <strong>Update, November 22: the S&amp;P 500 fell into a correction in its worst week in over 18 months, while Fed minutes showed broad support for more rate hikes.</strong> For the week ending November 20, the S&amp;P 500 fell 8.6%, the Dow 8.0%, the Nasdaq 10.0% and the Russell 2000 7.5%. On Friday alone the S&amp;P 500 fell 3.7% to 6,910.39, which is more than 10% below its October 6 record (a correction), the Dow fell 1.9% to 48,147.33 and the Nasdaq fell 5.3% to 22,617.73, which puts it below where it started 2026 (<a href="https://www.yakimaherald.com/news/nation_and_world/business/how-major-us-stock-indexes-fared-friday-11-20-2026/article_963ce6d2-85a3-5fd6-981d-e60b72a58fbb.html" target="_blank" rel="noopener">AP, via Yakima Herald</a>). The VIX volatility index closed near 36 and the 10-year yield fell to about 4.92% from 5.15% a week earlier (<a href="https://www.theclosingprint.net/2026/11/post-market-and-weekly-summary-2026-11-20/" target="_blank" rel="noopener">The Closing Print</a>; secondary). That source attributed the Friday sell-off to profit-taking in AI-linked chip, memory and power stocks, and said Nvidia fell about 14% on reports of an SEC accounting probe and a congressional inquiry; I could not confirm those reports from a second source, so treat them as unverified. <strong>Fed minutes</strong> (released November 18): the Fed held rates at 3.75%-4.00% on October 28 by a 10-2 vote, with Governor Lisa Cook and Cleveland Fed President Beth Hammack dissenting in favor of a quarter-point hike. The minutes say "almost all" officials expected further hikes, "some" wanted one in October, "a couple" would consider more than a quarter point in December if inflation data are unfavorable, and "many" called the AI buildout "a material source of inflation risk" (<a href="https://stockanalysis.com/news/fed-minutes-october-2026/" target="_blank" rel="noopener">StockAnalysis, summarizing the minutes</a>; secondary; I did not retrieve the Fed text). Futures fully price a quarter-point December hike, with low odds of a half point. The Fed meets December 8-9; none of this is a decision.
+  </div>
   <div class="note warn" style="margin-top:12px;">
     <strong>Update, November 18: stocks fell for a fourth straight session through November 17, with the S&amp;P 500 at its lowest close since July, as another Fed official said more hikes are coming.</strong> On Tuesday, November 17, the Dow fell 848.75 points (1.64%) to 50,759.42, the S&amp;P 500 fell about 1.0% and the Nasdaq about 0.7% (<a href="https://finance.yahoo.com/markets/live/stock-market-today-tuesday-november-17-dow-sp-500-nasdaq-nvidia-earnings-retail-sales-143848454.html" target="_blank" rel="noopener">Yahoo Finance</a>; <a href="https://www.stocktitan.net/articles/stock-market-today-live-november-17-2026" target="_blank" rel="noopener">StockTitan, citing CNBC</a>). The VIX volatility index rose to about 26 and the 10-year Treasury yield was about 5.10% (<a href="https://theweekendspread.substack.com/p/the-close-tuesday-november-17-2026" target="_blank" rel="noopener">The Weekend Spread</a>; secondary). St. Louis Fed President Alberto Musalem said another rate hike will likely be needed soon, with more before spring 2027 (Yahoo Finance). CNBC tied the selling to chip stocks ahead of Nvidia's earnings and to a report of an outage on a National Security Agency network; Yahoo Finance also cited a sell-off in software stocks after new AI model releases. These are the outlets' explanations, not proven causes. After the close, Nvidia reported fiscal third-quarter revenue of $115.8 billion, up 103% from a year earlier, guided to about $130 billion next quarter, and its shares rose about 5% after hours (StockTitan); Yahoo Finance also reported a $150 billion buyback. The Fed meets December 8-9; these are individual officials' views, not a decision.
   </div>
@@ -1305,7 +1371,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>If you carry variable-rate debt (credit cards, some mortgages, HELOCs), rates just went up, not down, and the Fed's own forecast points to more hikes before year-end. If you were hoping to refinance on a rate cut, that scenario looks unlikely for the rest of 2026.</div>
 </section>
 
-<section id="sec-forecast">
+<section data-tab="forecasts" id="sec-forecast">
   <h2>Forecast ranges — 95% estimates for the next few weeks</h2>
     <h3 style="font-size:1.05rem;margin:22px 0 6px;">Batch 2 (made November 5, 2026): next estimates</h3>
   <p class="subnote">A new, separately dated set of 95% ranges. Batch 1 above is unchanged. Lessons applied: centers start from the latest reading or published nowcast rather than my earlier view, and the spread assumptions use recent realized moves. These are still my own estimates, built from published forecasts plus assumed volatility, and are not backtested.</p>
@@ -1428,7 +1494,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>Treat these as planning ranges, not promises. If you are budgeting for a mortgage or fuel, the range is more useful than the midpoint: a lender quote anywhere from about 7.15% to 7.65% next week would be normal, and a gas price from $4.00 to $4.65 at the end of the month would not be a surprise.</div>
 </section>
 
-<section>
+<section data-tab="health">
   <h2 id="sec-uninsured">Uninsured rate</h2>
   <div class="stat-grid">
     <div class="stat">
@@ -1469,7 +1535,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>If you get insurance through the ACA marketplace, brace for premium increases as enhanced subsidies expire. This is a good year to shop around during open enrollment rather than auto-renew your current plan.</div>
 </section>
 
-<section>
+<section data-tab="civic" id="sec-elections">
   <h2>2026 midterm elections: results and economic impact</h2>
   <p class="subnote">Election results as of November 4-5, 2026, with Senate races updated through November 18; House totals were not re-verified, and other House races may since have been called. Control projections and seat estimates are from CBS News; some races are still uncalled and nothing is certified, so totals may change.</p>
   <div class="stat-grid">
@@ -1515,7 +1581,7 @@
   <div class="impact"><span class="impact-label">What this means for you</span>The election changes who controls Congress starting in January, not current law: tariffs, benefit rules and tax rules stay as they are until Congress or the administration acts. Market moves since the election have been large and have changed direction (a rally on Nov 4, a sharp sell-off on Nov 5), so they are not a reliable read on what the election means for the economy; oil depends heavily on events in the Gulf. Dates to watch: October CPI (Nov 10), the next mortgage rate (Nov 12) and the December 11 funding deadline.</div>
 </section>
 
-<section>
+<section data-tab="civic" id="sec-involve">
   <h2>Get involved</h2>
   <p class="subnote">Official and independent websites for tracking your elected officials, plus organizations working directly on the issues tracked in this dashboard, grouped by topic. Click to expand — collapsed by default to keep this page focused on data. Included for informational purposes, not an endorsement of any group's positions.</p>
   <details class="involve-details">
@@ -1692,7 +1758,7 @@
   </details>
 </section>
 
-<section>
+<section data-tab="sources" id="sec-sources">
   <h2>Primary official sources</h2>
   <div class="source-card">
     <a href="https://www.bls.gov/cpi/" target="_blank">BLS — Consumer Price Index (CPI)</a>
@@ -1746,13 +1812,21 @@
   </div>
 </section>
 
-<section id="sec-references">
+<section data-tab="sources" id="sec-references">
   <h2>References &amp; verification log</h2>
   <details class="older-updates"><summary><span class="arrow" aria-hidden="true">▼</span><span class="lbl-show">Show references &amp; verification log (November 5 refresh)</span><span class="lbl-hide">Hide references &amp; verification log</span></summary>
 
   <p class="subnote">Every figure that was added or changed in the latest refreshes, where it came from, and how it was verified. "Primary" means read from the issuing agency's own page. Wire services (AP, Reuters) and established outlets are labeled as such. In this refresh I removed or replaced citations to market-news aggregators and other sources I could not treat as reliable.</p>
   <div class="table-wrap"><div class="scroll-hint">↔ swipe to see all columns</div><div class="table-scroll"><table class="trend-table">
     <tr><th>Data point</th><th>Source</th><th>Verification</th></tr>
+    <tr><td>Nov 27 market close: S&amp;P 500 7,297.49 (+1.6%; +5.6% week); Dow 50,774.94; Nasdaq 24,129.50; Russell 2000 2,750.30</td><td><a href="https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-184551517.html" target="_blank" rel="noopener">Yahoo Finance</a></td><td>Secondary. Read from the Yahoo Finance article; several other outlets reported the same S&amp;P and Nasdaq moves.</td></tr>
+    <tr><td>Brent $95.44 (Nov 27; +3% week); WTI $83.08; Jazan refinery strike (Nov 26) per Saudi Energy Ministry; Ras Tanura and tanker attacks reported</td><td><a href="https://political.org/2026/11/27/oil-posts-first-weekly-gain-of-november-as-attacks-on-tankers-and-saudi-facilities-revive-supply-fears/" target="_blank" rel="noopener">Political.org</a></td><td>Secondary. Brent figure also appeared in a second outlet's headline; Ras Tanura and tanker claims unverified.</td></tr>
+    <tr><td>Mortgage rates, week of Nov 25: 30-yr 7.21% (7.28% prior; 6.23% a year ago); 15-yr 6.54% (6.66%; 5.51%)</td><td><a href="https://www.freddiemac.com/pmms" target="_blank" rel="noopener">Freddie Mac PMMS</a></td><td>Primary. Read from the Freddie Mac page; press release not retrieved.</td></tr>
+    <tr><td>Oct PCE (Nov 25): headline 0.3% m/m, 3.8% y/y; core 0.3% m/m, 3.3% y/y; saving rate 4.1%</td><td><a href="https://www.wichitaliberty.org/economics/october-2026-pce-inflation-report/" target="_blank" rel="noopener">Voice for Liberty</a>; <a href="https://www.fxbrokertrust.com/insights/october-pce-core-at-33-december-hike-odds-rise" target="_blank" rel="noopener">FX Broker Trust</a></td><td>Secondary. BEA release not retrieved; the two summaries agree on all figures; y/y rates read from a BEA chart per the first.</td></tr>
+    <tr><td>Q3 GDP second estimate (Nov 25): 4.3% (from 3.4%); real final sales to private domestic purchasers 5.8%; PCE price index 2.1%, core 2.5%</td><td><a href="https://www.stocktitan.net/articles/q3-2026-gdp-second-estimate" target="_blank" rel="noopener">StockTitan (BEA data)</a></td><td>Secondary. BEA release not retrieved; headline 4.3% appeared in several outlets.</td></tr>
+    <tr><td>Conference Board consumer confidence, Nov: 103.3 (91.9 Oct); Present Situation 132.8; Expectations 83.6; 12-month inflation expectations 5.7%</td><td><a href="https://www.prnewswire.com/news-releases/us-consumer-confidence-surged-in-november-302949447.html" target="_blank" rel="noopener">Conference Board press release (PR Newswire)</a></td><td>Primary release as distributed by the Conference Board.</td></tr>
+    <tr><td>Nov 25 market close: S&amp;P 500 7,182.78; Dow 50,182.95; Nasdaq 23,585.80; 10-yr 4.848%; Brent $90.47 vs $92.39 (conflict); proposed tariffs up to 20%</td><td><a href="https://freekonomist.com/en/news/markets-today-2026-11-25/" target="_blank" rel="noopener">Freekonomist (Yahoo Finance data)</a></td><td>Secondary and partly unverified: oil figures conflict within the source; tariff proposal not confirmed from a primary source.</td></tr>
+    <tr><td>December Fed hike odds, about 94-98% (CME FedWatch)</td><td><a href="https://www.fxbrokertrust.com/insights/october-pce-core-at-33-december-hike-odds-rise" target="_blank" rel="noopener">FX Broker Trust</a></td><td>Secondary; odds vary by source and time of day.</td></tr>
     <tr><td>Sept CPI (Oct 14): headline +0.6% m/m, 3.7% y/y; core +0.3% m/m, 2.6% y/y; energy +5.2% m/m, 20.4% y/y; gasoline +9.1% m/m, 34.2% y/y; food 0.0% / 2.5%; food at home -0.1% / 1.8%; shelter +0.4% / 3.2%; medical care +0.1% / 1.5%</td><td><a href="https://www.bls.gov/news.release/archives/cpi_10142026.htm" target="_blank" rel="noopener">U.S. Bureau of Labor Statistics</a></td><td>Primary. Read directly from the BLS release.</td></tr>
     <tr><td>Sept PPI (Oct 15): final demand +1.3% m/m, 6.3% y/y; goods +2.6%; energy +10.8%; gasoline +20.3%; services +0.8%; ex food, energy, trade +0.5% m/m, 5.0% y/y</td><td><a href="https://www.bls.gov/news.release/archives/ppi_10152026.htm" target="_blank" rel="noopener">U.S. Bureau of Labor Statistics</a></td><td>Primary.</td></tr>
     <tr><td>Initial jobless claims 199K (week ending Oct 10); 4-wk avg 198.5K; continuing claims 1.710M. Next release Oct 22.</td><td><a href="https://www.dol.gov/ui/data.pdf" target="_blank" rel="noopener">U.S. Department of Labor</a></td><td>Primary. Re-checked Oct 21; unchanged since Oct 15.</td></tr>
@@ -1857,7 +1931,7 @@
   </details>
 </section>
 
-<section>
+<section data-tab="sources" id="sec-verify">
   <h2>How to verify these numbers yourself</h2>
   <div class="note">
     For CPI figures: open the BLS CPI News Release for the relevant month and match the "12 months ending [month]" percentage for each category. For Medicare/Medicaid: open the CMS NHE Fact Sheet or the Medicare Parts A &amp; B Premiums fact sheet and match the dollar figures and growth rates directly. FRED lets you plot any of these series yourself and download the raw CSV for your own analysis.
@@ -1867,7 +1941,7 @@
 </main>
 
 <footer>
-  Built from live BLS/BEA/CMS/USDA/CDC/Freddie Mac/DOL/Federal Reserve/S&amp;P Case-Shiller/CBO/CBPP/University of Michigan/U.S. Treasury data, refreshed November 22, 2026. Figures are subject to revision by the issuing agency.
+  Built from live BLS/BEA/CMS/USDA/CDC/Freddie Mac/DOL/Federal Reserve/S&amp;P Case-Shiller/CBO/CBPP/University of Michigan/U.S. Treasury data, refreshed November 28, 2026. Figures are subject to revision by the issuing agency.
 </footer>
 
 <script>
@@ -1911,8 +1985,13 @@
     return [{ text: cleanText(sec), sectionEl: sec, label: label }];
   }
 
+  function buildQueueFromTab(){
+    return buildQueueFromAll().filter(function(q){ return !q.sectionEl.hidden; });
+  }
+
   function buildQueueFromAll(){
-    return sections.map(function(sec){
+    var ord=['home','prices','housing','jobs','health','forecasts','civic','sources'];
+    return sections.slice().sort(function(a,b){ return ord.indexOf(a.getAttribute('data-tab'))-ord.indexOf(b.getAttribute('data-tab')); }).map(function(sec){
       var h2 = sec.querySelector('h2');
       var label = h2 ? h2.textContent.trim() : 'Section';
       return { text: cleanText(sec), sectionEl: sec, label: label };
@@ -1944,6 +2023,7 @@
       return;
     }
     var item = queue[queueIndex];
+    if (item.sectionEl.hidden && window.__showTab) window.__showTab(item.sectionEl.getAttribute('data-tab'));
     item.sectionEl.classList.add('is-reading');
     item.sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
@@ -1994,6 +2074,10 @@
   // Toolbar controls
   playBtn.addEventListener('click', function(){
     startQueue(buildQueueFromAll(), 'all');
+  });
+
+  document.getElementById('a11y-play-tab').addEventListener('click', function(){
+    startQueue(buildQueueFromTab(), 'all');
   });
 
   pauseBtn.addEventListener('click', function(){
@@ -2196,8 +2280,49 @@
   })();
   }
   var lastW=0, rt;
-  drawAll(); lastW=window.innerWidth;
+  drawAll(); lastW=window.innerWidth; window.__fcRedraw=drawAll;
   window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ if(window.innerWidth!==lastW){ lastW=window.innerWidth; drawAll(); } },200); });
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var tabs=Array.prototype.slice.call(document.querySelectorAll('#tabnav [role=tab]'));
+  var secs=Array.prototype.slice.call(document.querySelectorAll('main > section'));
+  var tb=document.getElementById('a11y-toolbar'), nav=document.getElementById('tabnav');
+  function setTb(){ try{ document.documentElement.style.setProperty('--tb',tb.offsetHeight+'px'); }catch(e){} }
+  setTb(); window.addEventListener('resize',setTb);
+  var current=null;
+  function show(name){
+    if(!document.getElementById('tab-'+name)) name='home';
+    current=name;
+    secs.forEach(function(s){ s.hidden=(s.getAttribute('data-tab')!==name); });
+    tabs.forEach(function(t){ var on=t.getAttribute('data-tab')===name; t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1; if(on&&t.scrollIntoView){ try{ t.scrollIntoView({block:'nearest',inline:'center'}); }catch(e){} } });
+    if(name==='forecasts' && window.__fcRedraw) window.__fcRedraw();
+    try{ document.title=(name==='home'?'':document.getElementById('tab-'+name).textContent+' · ')+'U.S. Inflation Dashboard'; }catch(e){}
+  }
+  window.__showTab=show;
+  function topOfMain(){ var y=document.getElementById('main-content').getBoundingClientRect().top+window.pageYOffset-(tb.offsetHeight+nav.offsetHeight)-4; window.scrollTo(0,Math.max(0,y)); }
+  function go(hash,pushed){
+    var h=(hash||'').replace(/^#/,''), el;
+    if(h.indexOf('t-')===0){ show(h.slice(2)); topOfMain(); return true; }
+    el=h?document.getElementById(h):null;
+    var sec=el&&el.closest?el.closest('main > section'):null;
+    if(sec){ show(sec.getAttribute('data-tab')); var d=el.closest('details'); while(d){ d.open=true; d=d.parentElement&&d.parentElement.closest('details'); } (sec===el?sec:el).scrollIntoView(); if(window.__fcRedraw&&current==='forecasts'){} return true; }
+    return false;
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){ var n=t.getAttribute('data-tab'); show(n); topOfMain(); try{ history.replaceState(null,'','#t-'+n); }catch(e){} });
+    t.addEventListener('keydown',function(e){ var i=tabs.indexOf(t), j=-1; if(e.key==='ArrowRight') j=(i+1)%tabs.length; else if(e.key==='ArrowLeft') j=(i-1+tabs.length)%tabs.length; if(j>=0){ e.preventDefault(); tabs[j].focus(); tabs[j].click(); } });
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
+    var h=a.getAttribute('href'); if(h==='#'||h==='#main-content') return;
+    if(go(h)){ e.preventDefault(); try{ history.replaceState(null,'',h); }catch(x){} }
+  });
+  window.addEventListener('hashchange',function(){ go(location.hash); });
+  if(!go(location.hash)) show('home');
+  window.addEventListener('load',function(){ setTimeout(function(){ setTb(); if(location.hash) go(location.hash); },50); });
 })();
 </script>
 </body>
